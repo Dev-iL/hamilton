@@ -30,6 +30,8 @@ Deliver ADRs 2612-01 through 2612-03 in `writeups/adr/` and list them in its ind
 
 - State on 2026-12-13: The three ADRs and index are on [`2.0-ticket-35`](https://github.com/Dev-iL/hamilton/tree/2.0-ticket-35), commit `e5f3117b`, based on the fork's `2.0`. Tickets 32–34 point to that branch. The PR handoff is pending.
 
+- State on 2026-12-13: [Fork PR #14](https://github.com/Dev-iL/hamilton/pull/14) proposes all three ADRs and their index from `2.0-ticket-35` at `e5f3117b`. Markdown hooks, ADR structure and links, and whitespace checks passed. The PR targets `2.0` and contains only ADR files. CI and Dev-iL's review and landing are pending. Once the PR lands, close this ticket and point Tickets 32–34 to the ADRs on `2.0`.
+
 ## Definition of done
 
 - The three ADRs follow the repository's decision record format and describe the rationale, consequences, and alternatives. The index and related Tickets 32–34 link to them.
