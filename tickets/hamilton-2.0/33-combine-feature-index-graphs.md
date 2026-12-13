@@ -14,6 +14,8 @@ A team wants to compare production and research features without visiting separa
 
 Dev-iL requested the hybrid feature index in the [2.0 roadmap](https://github.com/apache/hamilton/discussions/1645). Preserve [Ticket 32](32-feature-index.md) as the complete small-team workflow. Dev-iL accepts publication policy and public format changes, approves external publication and merges. The implementer chooses the internal layout.
 
+Follow [ADR 2612-02](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-02-feature-index-resolution.md), [ADR 2612-03](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-03-feature-index-filtering.md).
+
 ## Scope
 
 Combine explicitly selected catalogs under unique, stable graph keys. Keep the original graph key when extending a publication. Record each source revision. Show graph labels in search and detail views and support filtering by graph. Do not enumerate configurations or require source scanning.

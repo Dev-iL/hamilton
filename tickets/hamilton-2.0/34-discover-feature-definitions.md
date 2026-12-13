@@ -14,6 +14,8 @@ A researcher wants to find existing code before implementing a feature. A defini
 
 Dev-iL requested the hybrid feature index in the [2.0 roadmap](https://github.com/apache/hamilton/discussions/1645). Preserve [Ticket 32](32-feature-index.md) as the complete small-team workflow. Dev-iL accepts publication policy and public format changes, approves external publication and merges. The implementer chooses the internal layout.
 
+Follow [ADR 2612-02](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-02-feature-index-resolution.md), [ADR 2612-03](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-03-feature-index-filtering.md).
+
 ## Scope
 
 Offer opt-in discovery across an explicitly selected module hierarchy alongside a single graph or a combined publication. Document the supported subset of definitions and how authors identify publishable candidates. Keep the default build unchanged. Respect publication filters for source entries too. If a required tag cannot be established, omit that candidate from a curated publication and report the coverage gap without exposing excluded content. Give source definitions their own identity and link to resolved outputs only where provenance supports the association. Keep declared metadata separate from graph facts.
