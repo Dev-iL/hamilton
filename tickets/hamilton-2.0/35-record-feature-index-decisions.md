@@ -28,6 +28,8 @@ Deliver ADRs 2612-01 through 2612-03 in `writeups/adr/` and list them in its ind
 - A source-only result has no graph requirements. Finding a definition or resolving an output says nothing about feature values being available.
 - State on 2026-12-13: Dev-iL approved the ADR handoff. The existing ADR commit is on `2.0-feature-index-adrs`. The numbered branch `2.0-ticket-35` and its pull request are the remaining handoff.
 
+- State on 2026-12-13: The three ADRs and index are on [`2.0-ticket-35`](https://github.com/Dev-iL/hamilton/tree/2.0-ticket-35), commit `e5f3117b`, based on the fork's `2.0`. Tickets 32–34 point to that branch. The PR handoff is pending.
+
 ## Definition of done
 
 - The three ADRs follow the repository's decision record format and describe the rationale, consequences, and alternatives. The index and related Tickets 32–34 link to them.

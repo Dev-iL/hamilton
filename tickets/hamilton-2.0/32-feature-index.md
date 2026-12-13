@@ -14,7 +14,7 @@ A data scientist wants to find a feature before writing it again. An agent needs
 
 The owner requested discovery from definitions for both audiences. [The 2.0 outline](https://github.com/apache/hamilton/discussions/1645) separates possible providers and variants from the nodes a configured graph actually contains. Use [Ticket 19](19-catalog-and-requirements-queries.md) for resolved facts. Keep that contract intact. Dev-iL accepts publication policy and public format changes, approves external publication and merges the PR. The implementer can choose the rendering stack and file layout.
 
-Follow [ADR 2612-01](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-01-feature-index-publication.md), [ADR 2612-02](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-02-feature-index-resolution.md), [ADR 2612-03](https://github.com/Dev-iL/hamilton/blob/2.0-feature-index-adrs/writeups/adr/2612-03-feature-index-filtering.md).
+Follow [ADR 2612-01](https://github.com/Dev-iL/hamilton/blob/2.0-ticket-35/writeups/adr/2612-01-feature-index-publication.md), [ADR 2612-02](https://github.com/Dev-iL/hamilton/blob/2.0-ticket-35/writeups/adr/2612-02-feature-index-resolution.md), [ADR 2612-03](https://github.com/Dev-iL/hamilton/blob/2.0-ticket-35/writeups/adr/2612-03-feature-index-filtering.md).
 
 ## Scope
 
