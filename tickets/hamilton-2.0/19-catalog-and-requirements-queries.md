@@ -16,7 +16,7 @@ Dev-iL assigned this effort. No ruling of Dev-iL's fixes the wording of this Tic
 
 ## Scope
 
-A feature-sized, additive change: a read API over the compiled graph, a writer and a reader for the JSON artifact, one fixture shaped like a feature library, and harness scenarios for the 1,000-node fixture. The API reads the compiled graph and changes nothing in it. `list_available_variables()`, `HamiltonGraph` and `Driver.export_execution` stay as they are. Out of scope: renderers and a driver-script emitter; an index of config variants or providers (the catalog describes one compiled graph, compiled for one config); declared config with types and defaults (the catalog carries the config snapshot the graph was compiled for); any change to how `@check_output` nodes are named or exposed (the catalog lists them as the compiled graph holds them); and wiring the catalog into the CLI, the language server or the MCP server.
+A feature-sized, additive change: a read API over the compiled graph, a writer and a reader for the JSON artifact, one fixture shaped like a feature library, and harness scenarios for the 1,000-node fixture. The API reads the compiled graph and changes nothing in it. `list_available_variables()`, `HamiltonGraph` and `Driver.export_execution` stay as they are. Out of scope: renderers and a driver-script emitter; an index of config variants or providers (the catalog describes one compiled graph, compiled for one config); declared config with types and defaults (the catalog carries the config snapshot the graph was compiled for); and wiring the catalog into the CLI, the language server or the MCP server.
 
 ## Rules that must hold
 
@@ -25,7 +25,7 @@ These rules bind every Ticket of the Hamilton 2.0 effort. "The owner" is Dev-iL.
 - **Start only when dependencies are merged.** Begin this Ticket only after the owner has merged every Ticket it depends on into `2.0`. Never merge a pull request yourself.
 - **The 1.x paths stay.** With the switch off, graph building, the default execution path, the task-based path and `AsyncDriver` exist and behave as on `upstream/main`. The only allowed differences are changes that have migration instructions and fixes that are also proposed for `main`. (Owner's ruling: the old paths are the reference for behavior and speed comparisons.)
 - **Ruled out by the owner for this plan.** No move to a `src/` layout. No Dask, Ray or Spark adapter ported to the new runtime. No process-pool backend. No best-effort mode, retry policy or fallback policy in the new runtime. A survey Ticket adds only its report, its proposal and the decision record that holds the owner's decisions.
-- **Left out by the plan; the owner may revise on evidence.** `requires-python` stays `>=3.11`. No compiled or native code. No entry-point plugin discovery and no new provider distribution. No declared-config or default-producer rules. No change to how `@check_output` nodes are named or exposed. No driver-script emitter and no new renderers. No runtime branching or loops.
+- **Left out by the plan; the owner may revise on evidence.** `requires-python` stays `>=3.11`. No compiled or native code. No entry-point plugin discovery and no new provider distribution. No declared-config or default-producer rules. Keep 1.x validation names with the switch off. Tickets 09 and 14 migrate generated checks on the new path. No driver-script emitter and no new renderers. No runtime branching or loops.
 - **Outward-facing acts wait for the owner's go, each time.** Do not push a branch named `2.0` to the fork, do not push, open a pull request, or write an issue, comment or discussion post on `apache/hamilton`, and do not publish a package, unless the owner said go for that specific act. Stop at the prepared state (a local branch, a drafted description) and report what is waiting. Pull requests from a work branch into `2.0` on the fork need no separate go once `2.0` exists there.
 - **The project's checks pass.** `uv run prek run --all-files --hook-stage pre-merge-commit` exits 0. `uv run pytest tests/ --ignore tests/integrations` exits 0 on Python 3.11 and on the newest Python in the CI matrix. On a branch that carries the pyrefly configuration, the pyrefly check exits 0 when run with the command and environment the static-checks job uses. Every CI job and step on the pull request passes, the integration and plugin steps included.
 - **Every breaking change gets migration instructions in the same pull request.** A breaking change is any change after which code that works on Hamilton 1.90 fails, warns differently or returns a different result. Add the instructions to `docs/migration-to-2.0.md`: in its main part when the change applies with the switch off, in its section for the day the new compiler and runtime become the default when it applies only with the switch on. (Owner's requirement.)
@@ -47,13 +47,13 @@ These rules bind every Ticket of the Hamilton 2.0 effort. "The owner" is Dev-iL.
 - A node supplied as an input or an override does not run. Say what the query assumes about inputs and overrides, and record the comparison run under the same assumption.
 - This Ticket does not depend on the new runtime. If Ticket 10 has merged, record the comparison run with the switch on. If it has not, record it on the 1.x default path and say so in the pull request. The node sets must agree either way, apart from differences that Ticket 09's agreement test already lists with their reasons.
 - If Ticket 11 has merged, the runtime already infers which graphs need mapping. Use that inference for "capabilities needed"; a second inference beside it will drift.
-- The fixture includes `@check_output`. On 1.x, and in the compiled graph, validation is extra nodes produced at compile time. The catalog and the requirements query list those nodes; they do not fold them into the node they validate.
+- Include `@check_output` in the fixture. Keep stable check identifiers and provenance on logical ports. Never require importing a callable to read its spec. Assess topological depth as optional diagnostic metadata.
 - `HamiltonNode.as_dict()` embeds the source text of a node's function. The catalog needs the source location, not the text. Artifact size is one of the things measured.
 - The artifact carries the config the graph was compiled for, and config can hold credentials. Say in the docs that the artifact holds config values, so that a user knows before sharing one.
 - A reader given an artifact with a schema version it does not know fails with a clear error. It does not guess.
 - The cost numbers here are measurements, not comparisons: there is no old side. Add the scenarios to the harness from Ticket 03. Do not change the scenarios Ticket 03 froze.
 - The read API is public API for callers outside `hamilton`, so the typing rule below applies to it.
-- The requirements query and the plan of Ticket 07 must name the same nodes for the same requested outputs, inputs and overrides; test it once both exist. Whether the catalog also offers the graph's sink nodes as default outputs ("running the DAG through to leaf nodes") waits for the maintainer's answer in `tickets/hamilton-2.0/questionnaire-maintainer-notes.md`.
+- Compare the plan and requirements for identical outputs and supplied bindings, including known overrides. With no cache facts, report structural requirements. Do not open a cache to answer a query.
 
 ## Suggested approach
 
@@ -73,9 +73,9 @@ No part of this Ticket is fixed word for word by the owner. All three results ar
 
 **Requirements for chosen outputs need no executor.** All of these hold:
 
-- For a set of requested outputs, a query on the compiled graph returns the nodes that will run, the external inputs with the types their consumers expect, the config keys used, and the capabilities needed (such as mapping).
+- For a set of requested outputs, a query on the compiled graph returns the logical nodes required given those bindings, the external inputs with the types their consumers expect, the config keys used, and the capabilities needed (such as mapping).
 - The query constructs no Driver, no adapter and no execution backend.
-- For the fixture above, the nodes the query names equal the nodes that execute.
+- For the fixture above, compare the query with logical execution under identical bindings. Test omitted outputs against a public sink query. Diagnose missing outputs and missing inputs. Verify check identifiers survive JSON round-trip without synthetic sinks or validator nodes.
 - Show it with tests that compare the query's result with a recorded execution.
 
 **Cost at a thousand nodes is measured.** The harness reports, for the 1,000-node fixture, the compile time, the catalog build time, the time of one requirements query and the artifact's size, each with run count, range, noise floor, machine and Python build. Show it with the harness output file.

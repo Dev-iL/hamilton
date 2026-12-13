@@ -4,9 +4,17 @@
 
 **Owner:** Dev-iL. The owner merges every pull request, accepts the runtime contracts, decides each survey, and gives the go for every outward-facing act.
 
-**Order:** Ticket numbers give the planned order. The only hard order is each Ticket's `Depends on:` line. A Ticket is ready when every Ticket it depends on is merged into `2.0` by the owner.
+**Order:** Ticket numbers give the planned order. The only hard order is each Ticket's `Depends on:` line. Subject to any explicit owner gate, a Ticket is ready when every Ticket it depends on is merged into `2.0` by the owner.
 
 **Where Tickets live:** on the side branch `2.0-planning` only (see `tickets/store-config.md`). `2.0` holds finished work only, one topic per commit; Ticket bookkeeping never lands there.
+
+## Prototype and release
+
+The [maintainer’s answers](https://github.com/apache/hamilton/discussions/1645#discussioncomment-20349713) make backend parity and the map/collect rebuild release requirements. [Questionnaire answers](questionnaire-maintainer-notes.md) map the decisions to Tickets. ADR 2611-12 keeps the opt-in prototype and 1.x reference. The exclusions in prototype Tickets apply to that phase only.
+
+- The prototype proves the contracts, streamed mapping and combined run (07–16). The owner still accepts 07. Proposals for future APIs need a design check there, without shipping every frontend or plugin.
+- Before release, require real multiprocessing (28), distributed submission (29) and lazy graph delegation (30). These Tickets need a separate owner go after the prototype. A test backend cannot close them. Ticket 31 scopes checkpoint reuse independently.
+- Keep `AsyncDriver` until migration to the ordinary Driver is documented and tested. Coordinate Burr’s upgrade separately if `raw_execute` changes. Each breaking change includes its migration instructions.
 
 ## Context pointers
 
