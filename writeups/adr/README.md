@@ -40,3 +40,6 @@ threads that produced them, so a later change can tell a deliberate choice from 
 | [2611-12](2611-12-2-0-prototype-is-an-end-to-end-skeleton-behind-a-switch.md) | The 2.0 prototype is an end-to-end skeleton behind an opt-in switch; the 1.x paths stay as the reference |
 | [2611-13](2611-13-fix-flow-between-main-and-2-0.md) | How fixes flow between `main` and `2.0` |
 | [2611-14](2611-14-src-layout-deferred-to-just-before-the-2-0-release.md) | The move to a `src/` layout waits until just before the 2.0 release |
+| [2612-01](2612-01-feature-index-publication.md) | Publish feature definitions as a machine-readable index and a static site |
+| [2612-02](2612-02-feature-index-resolution.md) | Keep source discovery separate from graph resolution |
+| [2612-03](2612-03-feature-index-filtering.md) | Separate publication scope from feature search |
